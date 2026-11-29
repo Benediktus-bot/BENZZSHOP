@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>bennzshop – Belanja Online Mudah & Terpercaya</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f1f4f8;
+        --surface: #fff;
+        --ink: #14213d;
+        --muted: #5b6679;
+        --line: #dde3ec;
+        --brand: #2446e8;
+        --brand-ink: #fff;
+        --tag: #ffd23f;
+        --tag-ink: #14213d;
+        --ok: #12805c;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0e1420;
+          --surface: #18202f;
+          --ink: #eef2fa;
+          --muted: #9aa6bb;
+          --line: #2a3447;
+          --brand: #6f89ff;
+          --brand-ink: #0e1420;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0e1420;
+        --surface: #18202f;
+        --ink: #eef2fa;
+        --muted: #9aa6bb;
+        --line: #2a3447;
+        --brand: #6f89ff;
+        --brand-ink: #0e1420;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        color-scheme: light dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 16px/1.5 "Instrument Sans",
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family:
+          "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+        margin: 0;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 5;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .logo b {
+        background: var(--tag);
+        color: var(--tag-ink);
+        padding: 0 0.25em;
+        border-radius: 6px;
+        margin-left: 1px;
+      }
+      .search {
+        flex: 1;
+        min-width: 0;
+      }
+      .search input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+      }
+      .cartbtn {
+        position: relative;
+        border: 0;
+        background: var(--brand);
+        color: var(--brand-ink);
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+      .cartbtn span {
+        background: var(--tag);
+        color: var(--tag-ink);
+        border-radius: 99px;
+        padding: 0 7px;
+        margin-left: 6px;
+        font-size: 0.85rem;
+      }
+      .hero {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 36px 16px 12px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 6vw, 3.6rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 14em;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 34em;
+        margin: 12px 0 0;
+      }
+      .tools {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 16px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 7px 14px;
+        border-radius: 99px;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      select {
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+      }
+      .grid {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 16px 48px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .pic {
+        aspect-ratio: 1/1;
+        display: grid;
+        place-items: center;
+        font-size: 4rem;
+        position: relative;
+      }
+      .badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--tag);
+        color: var(--tag-ink);
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+      .info {
+        padding: 12px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+      .info h3 {
+        font-size: 1.02rem;
+        line-height: 1.25;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .price {
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .price s {
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 0.85rem;
+        margin-left: 6px;
+      }
+      .add {
+        margin-top: 8px;
+        border: 1px solid var(--brand);
+        color: var(--brand);
+        background: transparent;
+        padding: 9px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+      .add:hover {
+        background: var(--brand);
+        color: var(--brand-ink);
+      }
+      .empty {
+        grid-column: 1/-1;
+        text-align: center;
+        color: var(--muted);
+        padding: 48px 0;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--muted);
+        text-align: center;
+        padding: 24px 16px;
+        font-size: 0.9rem;
+      }
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 15, 30, 0.5);
+        z-index: 10;
+        display: none;
+      }
+      .scrim.on {
+        display: block;
+      }
+      aside {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(420px, 100%);
+        background: var(--surface);
+        z-index: 11;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.25s;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      aside.on {
+        transform: none;
+      }
+      .ah {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .x {
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      .items {
+        flex: 1;
+        overflow: auto;
+        padding: 8px 16px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 48px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row .t {
+        display: grid;
+        place-items: center;
+        height: 48px;
+        border-radius: 10px;
+        font-size: 1.6rem;
+      }
+      .row small {
+        color: var(--muted);
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .qty button {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 8px;
+      }
+      .foot {
+        padding: 16px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 10px;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+      .foot input,
+      .foot textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+      }
+      .buy {
+        display: block;
+        text-align: center;
+        border: 0;
+        background: var(--ok);
+        color: #fff;
+        padding: 13px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .buy[aria-disabled="true"] {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      .note {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        aside {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a
+          class="logo"
+          href="#"
+          aria-label="bennzshop beranda"
+          style="text-decoration: none"
+          >benn<b>z</b>shop</a
+        >
+        <div class="search">
+          <input
+            id="q"
+            type="search"
+            placeholder="Cari barang…"
+            aria-label="Cari barang"
+          />
+        </div>
+        <button class="cartbtn" id="open" aria-label="Buka keranjang">
+          Keranjang<span id="cnt">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Barang bagus, harga masuk akal.</h1>
+      <p>
+        Belanja di bennzshop: pilih barang, masukkan ke keranjang, lalu
+        selesaikan pesanan lewat WhatsApp. Dikirim ke seluruh Indonesia.
+      </p>
+    </section>
+
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+      <label
+        >Urutkan
+        <select id="sort">
+          <option value="def">Terbaru</option>
+          <option value="lo">Harga terendah</option>
+          <option value="hi">Harga tertinggi</option>
+        </select></label
+      >
+    </div>
+
+    <main class="grid" id="grid"></main>
+    <footer>
+      © 2026 bennzshop. Pesanan dikonfirmasi lewat WhatsApp sebelum pembayaran.
+    </footer>
+
+    <div class="scrim" id="scrim"></div>
+    <aside id="cart" aria-label="Keranjang belanja" aria-hidden="true">
+      <div class="ah">
+        <h2 style="font-size: 1.25rem">Keranjang</h2>
+        <button class="x" id="close" aria-label="Tutup keranjang">×</button>
+      </div>
+      <div class="items" id="items"></div>
+      <div class="foot">
+        <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+        <input
+          id="name"
+          placeholder="Nama penerima"
+          aria-label="Nama penerima"
+        />
+        <textarea
+          id="addr"
+          rows="2"
+          placeholder="Alamat lengkap pengiriman"
+          aria-label="Alamat pengiriman"
+        ></textarea>
+        <a
+          class="buy"
+          id="buy"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          aria-disabled="true"
+          >Pesan lewat WhatsApp</a
+        >
+        <p class="note">
+          Ganti nomor WhatsApp toko di kode (WA_NUMBER) sebelum dipakai.
+        </p>
+      </div>
+    </aside>
+
+    <script>
+      var WA_NUMBER = "6281234567890"; // ganti dengan nomor WhatsApp toko (format 62…)
+      var P = [
+        {
+          id: 1,
+          n: "Sepatu Sneakers Putih",
+          c: "Fashion",
+          p: 289000,
+          o: 350000,
+          e: "👟",
+          bg: "#dfe7ff",
+          s: "Terjual 320",
+        },
+        {
+          id: 2,
+          n: "Kaos Oversize Katun",
+          c: "Fashion",
+          p: 89000,
+          e: "👕",
+          bg: "#ffe8d6",
+          s: "Terjual 1,2rb",
+        },
+        {
+          id: 3,
+          n: "Tas Ransel Anti Air",
+          c: "Fashion",
+          p: 175000,
+          o: 220000,
+          e: "🎒",
+          bg: "#d9f2e6",
+          s: "Terjual 540",
+        },
+        {
+          id: 4,
+          n: "Earphone Bluetooth TWS",
+          c: "Elektronik",
+          p: 149000,
+          o: 199000,
+          e: "🎧",
+          bg: "#e9e1ff",
+          s: "Terjual 890",
+        },
+        {
+          id: 5,
+          n: "Power Bank 10.000 mAh",
+          c: "Elektronik",
+          p: 135000,
+          e: "🔋",
+          bg: "#fff3c4",
+          s: "Terjual 760",
+        },
+        {
+          id: 6,
+          n: "Smartwatch Layar AMOLED",
+          c: "Elektronik",
+          p: 399000,
+          o: 480000,
+          e: "⌚",
+          bg: "#d8eefc",
+          s: "Terjual 210",
+        },
+        {
+          id: 7,
+          n: "Lampu Meja LED Lipat",
+          c: "Rumah",
+          p: 79000,
+          e: "💡",
+          bg: "#fff3c4",
+          s: "Terjual 430",
+        },
+        {
+          id: 8,
+          n: "Set Panci Anti Lengket",
+          c: "Rumah",
+          p: 259000,
+          o: 320000,
+          e: "🍳",
+          bg: "#ffe0e0",
+          s: "Terjual 150",
+        },
+        {
+          id: 9,
+          n: "Botol Minum 1 Liter",
+          c: "Rumah",
+          p: 55000,
+          e: "🥤",
+          bg: "#d9f2e6",
+          s: "Terjual 2rb",
+        },
+        {
+          id: 10,
+          n: "Serum Wajah Vitamin C",
+          c: "Kecantikan",
+          p: 95000,
+          o: 120000,
+          e: "🧴",
+          bg: "#ffe8d6",
+          s: "Terjual 980",
+        },
+        {
+          id: 11,
+          n: "Tas Pinggang Kulit",
+          c: "Fashion",
+          p: 119000,
+          e: "👜",
+          bg: "#e9e1ff",
+          s: "Terjual 275",
+        },
+        {
+          id: 12,
+          n: "Kipas Angin Mini USB",
+          c: "Elektronik",
+          p: 65000,
+          e: "🌀",
+          bg: "#d8eefc",
+          s: "Terjual 1,5rb",
+        },
+      ];
+      var cart = {},
+        cat = "Semua";
+      try {
+        cart = JSON.parse(localStorage.getItem("bennz-cart") || "{}") || {};
+      } catch (e) {
+        cart = {};
+      }
+      var $ = function (i) {
+        return document.getElementById(i);
+      };
+      var rp = function (n) {
+        return "Rp" + n.toLocaleString("id-ID");
+      };
+      function save() {
+        try {
+          localStorage.setItem("bennz-cart", JSON.stringify(cart));
+        } catch (e) {}
+      }
+      function chips() {
+        var cs = ["Semua"].concat(
+          P.map(function (x) {
+            return x.c;
+          }).filter(function (v, i, a) {
+            return a.indexOf(v) === i;
+          }),
+        );
+        $("chips").innerHTML = cs
+          .map(function (c) {
+            return (
+              '<button class="chip" aria-pressed="' +
+              (c === cat) +
+              '" data-c="' +
+              c +
+              '">' +
+              c +
+              "</button>"
+            );
+          })
+          .join("");
+      }
+      function list() {
+        var q = $("q").value.trim().toLowerCase(),
+          s = $("sort").value;
+        var r = P.filter(function (x) {
+          return (
+            (cat === "Semua" || x.c === cat) &&
+            x.n.toLowerCase().indexOf(q) > -1
+          );
+        });
+        if (s === "lo")
+          r.sort(function (a, b) {
+            return a.p - b.p;
+          });
+        if (s === "hi")
+          r.sort(function (a, b) {
+            return b.p - a.p;
+          });
+        $("grid").innerHTML = r.length
+          ? r
+              .map(function (x) {
+                var d = x.o ? Math.round((1 - x.p / x.o) * 100) : 0;
+                return (
+                  '<article class="card"><div class="pic" style="background:' +
+                  x.bg +
+                  '" aria-hidden="true">' +
+                  (d ? '<span class="badge">-' + d + "%</span>" : "") +
+                  x.e +
+                  '</div><div class="info"><h3>' +
+                  x.n +
+                  '</h3><div class="meta">' +
+                  x.c +
+                  ", " +
+                  x.s +
+                  '</div><div class="price">' +
+                  rp(x.p) +
+                  (x.o ? "<s>" + rp(x.o) + "</s>" : "") +
+                  '</div><button class="add" data-id="' +
+                  x.id +
+                  '">Tambah ke keranjang</button></div></article>'
+                );
+              })
+              .join("")
+          : '<p class="empty">Tidak ada barang yang cocok. Coba kata kunci lain atau pilih kategori Semua.</p>';
+      }
+      function render() {
+        var ids = Object.keys(cart).filter(function (i) {
+            return cart[i] > 0;
+          }),
+          sum = 0,
+          n = 0,
+          msg = [];
+        $("items").innerHTML = ids.length
+          ? ids
+              .map(function (i) {
+                var x = P.filter(function (p) {
+                    return p.id == i;
+                  })[0],
+                  q = cart[i];
+                sum += x.p * q;
+                n += q;
+                msg.push("- " + x.n + " x" + q + " = " + rp(x.p * q));
+                return (
+                  '<div class="row"><div class="t" style="background:' +
+                  x.bg +
+                  '">' +
+                  x.e +
+                  "</div><div><strong>" +
+                  x.n +
+                  "</strong><br><small>" +
+                  rp(x.p) +
+                  '</small><div class="qty"><button data-m="' +
+                  i +
+                  '" aria-label="Kurangi">−</button><span>' +
+                  q +
+                  '</span><button data-p="' +
+                  i +
+                  '" aria-label="Tambah">+</button></div></div><button class="x" data-r="' +
+                  i +
+                  '" aria-label="Hapus ' +
+                  x.n +
+                  '">×</button></div>'
+                );
+              })
+              .join("")
+          : '<p class="empty">Keranjang masih kosong. Pilih barang dulu, lalu tambahkan ke sini.</p>';
+        $("cnt").textContent = n;
+        $("total").textContent = rp(sum);
+        var ok = n > 0 && $("name").value.trim() && $("addr").value.trim(),
+          b = $("buy");
+        b.setAttribute("aria-disabled", ok ? "false" : "true");
+        var t =
+          "Halo bennzshop, saya mau pesan:\n" +
+          msg.join("\n") +
+          "\n\nTotal: " +
+          rp(sum) +
+          "\nNama: " +
+          $("name").value.trim() +
+          "\nAlamat: " +
+          $("addr").value.trim();
+        b.href =
+          "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+        save();
+      }
+      function show(on) {
+        $("cart").classList.toggle("on", on);
+        $("scrim").classList.toggle("on", on);
+        $("cart").setAttribute("aria-hidden", !on);
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target,
+          d = t.dataset;
+        if (d.c) {
+          cat = d.c;
+          chips();
+          list();
+        }
+        if (d.id) {
+          cart[d.id] = (cart[d.id] || 0) + 1;
+          render();
+          $("cnt").animate(
+            [{ transform: "scale(1.5)" }, { transform: "scale(1)" }],
+            200,
+          );
+        }
+        if (d.p) {
+          cart[d.p]++;
+          render();
+        }
+        if (d.m) {
+          cart[d.m] = Math.max(0, cart[d.m] - 1);
+          render();
+        }
+        if (d.r) {
+          delete cart[d.r];
+          render();
+        }
+      });
+      $("open").onclick = function () {
+        show(true);
+      };
+      $("close").onclick = $("scrim").onclick = function () {
+        show(false);
+      };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") show(false);
+      });
+      $("q").oninput = list;
+      $("sort").onchange = list;
+      $("name").oninput = $("addr").oninput = render;
+      chips();
+      list();
+      render();
+    </script>
+  </body>
+</html>
